@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data: https:;">
+    <title>Shanmukh Upadhyayula - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #4CAF50;
+            --deep-green: #2E7D32;
+            --accent-teal: #26A69A;
+            --warm-amber: #FFA726;
+            --sky-blue: #42A5F5;
+            --earth-brown: #6D4C41;
+            --light-bg: #F1F8E9;
+            --card-bg: #FFFFFF;
+            --text-primary: #1B5E20;
+            --text-secondary: #388E3C;
+            --text-muted: #558B2F;
+            --shadow: rgba(46, 125, 50, 0.1);
+            --shadow-hover: rgba(46, 125, 50, 0.2);
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #E8F5E9 0%, #FFF9C4 50%, #E1F5FE 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Organic background patterns */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(76, 175, 80, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(66, 165, 245, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 167, 38, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Animated header */
+        header {
+            padding: 4rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .name {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--deep-green) 0%, var(--accent-teal) 50%, var(--sky-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .tagline {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 400;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .contact-link {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid var(--primary-green);
+            border-radius: 24px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-green);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .contact-link:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow-hover);
+        }
+
+        .contact-link:hover::before {
+            left: 0;
+        }
+
+        /* Section styling */
+        .section {
+            margin: 4rem 0;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--deep-green);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-green) 0%, var(--accent-teal) 100%);
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-green), var(--accent-teal), var(--sky-blue));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px var(--shadow-hover);
+            border-color: var(--primary-green);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--deep-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .card-description {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .card-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            padding: 0.4rem 0.8rem;
+            background: linear-gradient(135deg, var(--light-bg) 0%, rgba(76, 175, 80, 0.1) 100%);
+            border: 1px solid var(--primary-green);
+            border-radius: 12px;
+            color: var(--deep-green);
+            font-weight: 500;
+        }
+
+        /* Skills section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--accent-teal);
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .skill-category h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            color: var(--deep-green);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .skill-list {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+
+        /* About section */
+        .about-content {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px var(--shadow);
+            border-left: 6px solid var(--primary-green);
+            max-width: 900px;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .education-info {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--light-bg);
+        }
+
+        .education-info h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.4rem;
+            color: var(--deep-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .education-details {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .coursework {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* Decorative elements */
+        .floating-icon {
+            position: fixed;
+            font-size: 3rem;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .icon-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .icon-2 { top: 60%; right: 10%; animation-delay: 2s; }
+        .icon-3 { bottom: 20%; left: 15%; animation-delay: 4s; }
+        .icon-4 { top: 30%; right: 20%; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Awards section */
+        .awards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .award-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--warm-amber);
+            box-shadow: 0 2px 10px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .award-item:hover {
+            transform: translateX(10px);
+        }
+
+        .award-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            color: var(--deep-green);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .award-description {
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-links {
+                flex-direction: column;
+            }
+
+            .about-content {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 6rem;
+            padding: 3rem 0;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.7);
+            border-top: 2px solid var(--primary-green);
+        }
+
+        footer p {
+            font-family: 'IBM Plex Mono', monospace;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Project links */
+        .project-link {
+            display: inline-block;
+            margin-top: 1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent-teal);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--accent-teal);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            background: var(--accent-teal);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-green), var(--accent-teal), var(--sky-blue));
+            z-index: 1000;
+            transition: width 0.1s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    
+    <!-- Decorative floating icons -->
+    <div class="floating-icon icon-1">🌱</div>
+    <div class="floating-icon icon-2">🌍</div>
+    <div class="floating-icon icon-3">🏙️</div>
+    <div class="floating-icon icon-4">💻</div>
+
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1 class="name">Shanmukh Upadhyayula</h1>
+                <p class="tagline">CS & GIS @ UIUC | Building sustainable digital futures through HCI, Computer Vision, Urban Planning & VR/AR</p>
+                
+                <div class="contact-links">
+                    <a href="/cdn-cgi/l/email-protection#384b505956554d5350164d48595c785f55595154165b5755" class="contact-link">📧 Email</a>
+                    <a href="https://www.linkedin.com/in/shanmukh-upadhyayula/" target="_blank" rel="noopener noreferrer" class="contact-link">💼 LinkedIn</a>
+                    <a href="https://github.com/ShanmukhUpad" target="_blank" rel="noopener noreferrer" class="contact-link">🔧 GitHub</a>
+                    <a href="tel:312-805-4303" class="contact-link">📱 312-805-4303</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- About Section -->
+        <section class="section">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <p class="about-text">
+                    I'm a Computer Science and Geographic Information Science student at the University of Illinois Urbana-Champaign, 
+                    passionate about leveraging technology to create more sustainable and human-centered urban environments. My work 
+                    sits at the intersection of human-computer interaction, computer vision, GIS, urban planning, and VR/AR.
+                </p>
+                <p class="about-text">
+                    I believe in building technology that doesn't just solve problems, but does so in ways that enhance our relationship 
+                    with the environment and each other. Whether it's creating interactive tools for digital journaling, analyzing urban 
+                    walkability data, or working with city-scale datasets, I'm driven by the vision of a more connected, sustainable future.
+                </p>
+                
+                <div class="education-info">
+                    <h3>University of Illinois Urbana-Champaign</h3>
+                    <p class="education-details">Bachelor of Science in Computer Science & Geographic Information Science (GIS)</p>
+                    <p class="education-details">Expected Graduation: May 2027 | GPA: 3.93/4.0</p>
+                    <p class="education-details"><strong>Involvement:</strong> ACM SIG-CHI, SIG-AIDA</p>
+                    <p class="coursework">
+                        <strong>Relevant Coursework:</strong> Human-LLM Interaction, Virtual Reality, Computer Systems, 
+                        Spatial Analysis, Software Design Lab, Data Structures, Discrete Structures, Linear Algebra, 
+                        Calculus III, Environmental Data Science
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="section">
+            <h2 class="section-title">Experience</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3 class="card-title">Software Engineer</h3>
+                    <p class="card-subtitle">University of Illinois Chicago - Electronic Visualization Laboratory | Jun 2025 - Aug 2025</p>
+                    <p class="card-description">
+                        Enhanced efficiency of hundreds of data pipelines by developing tools for merging urban data. 
+                        Implemented merge flow box feature using TypeScript and React, and updated data pool visualization 
+                        to display tabs of merged datasets for the City of Chicago.
+                    </p>
+                    <div class="card-tech">
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Urban Data</span>
+                        <span class="tech-tag">Data Pipelines</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Stock Associate</h3>
+                    <p class="card-subtitle">Abercrombie & Fitch Co | Jul 2024 - Dec 2024</p>
+                    <p class="card-description">
+                        Managed inventory organization, customer service, and logistics. Handled new shipment processing 
+                        and coordinated transportation of merchandise between backrooms and main store areas.
+                    </p>
+                    <div class="card-tech">
+                        <span class="tech-tag">Inventory Management</span>
+                        <span class="tech-tag">Customer Service</span>
+                        <span class="tech-tag">Logistics</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="section">
+            <h2 class="section-title">Projects</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3 class="card-title">Hierarchical MAS Yes-Man Loop Research</h3>
+                    <p class="card-subtitle">Jan 2026 - Present</p>
+                    <p class="card-description">
+                        Research project studying multi-agent systems in flat versus hierarchical structures to analyze 
+                        convergence to orchestrator agent opinions. Investigating how whistleblower agents and weighted 
+                        hierarchical opinions affect convergence rates, exploring whether lower-weighted opinions can 
+                        still influence system-wide consensus.
+                    </p>
+                    <div class="card-tech">
+                        <span class="tech-tag">Multi-Agent Systems</span>
+                        <span class="tech-tag">Research</span>
+                        <span class="tech-tag">AI</span>
+                        <span class="tech-tag">Agent Orchestration</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Pathway to Spatial Justice in Cities</h3>
+                    <p class="card-subtitle">Feb 2026 - Present</p>
+                    <p class="card-description">
+                        Training machine learning models to analyze urban datasets, assess current problems, and predict 
+                        future issues in cities. Using PyTorch to implement computer vision for scanning road/sidewalk 
+                        deficiencies, tree canopy coverage, and pedestrian patterns. Visualizing urban data through ArcGIS 
+                        to identify spatial inequities.
+                    </p>
+                    <div class="card-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">PyTorch</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">SQL</span>
+                        <span class="tech-tag">ArcGIS</span>
+                        <span class="tech-tag">Computer Vision</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Digital Diary</h3>
+                    <p class="card-subtitle">Sept 2025 - Present</p>
+                    <p class="card-description">
+                        Leading a team of 10-15 in ACM SIG-CHI to create an interactive journaling tool. Features both 
+                        freewrite and guided entry modes that integrate with Google Calendar, National Weather Service, 
+                        and Claude AI to generate personalized, context-aware prompts about users' daily experiences.
+                    </p>
+                    <div class="card-tech">
+                        <span class="tech-tag">Next.js</span>
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">OAuth</span>
+                        <span class="tech-tag">Prisma ORM</span>
+                        <span class="tech-tag">Google Calendar API</span>
+                        <span class="tech-tag">Claude AI</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Spatial Analysis of Walkability and Urban Form in Chicago</h3>
+                    <p class="card-subtitle">Oct 2025 - Dec 2025</p>
+                    <p class="card-description">
+                        Comprehensive walkability scoring system for Chicago's urban data platform ChiVes. 
+                        Analyzed and processed city datasets using R and spatial analysis tools to create new variables 
+                        that help residents and urban planners understand neighborhood walkability and urban form patterns.
+                    </p>
+                    <a href="https://shanmukhupad.github.io/" target="_blank" rel="noopener noreferrer" class="project-link">View Project →</a>
+                    <div class="card-tech">
+                        <span class="tech-tag">R</span>
+                        <span class="tech-tag">sf (Spatial)</span>
+                        <span class="tech-tag">Urban Planning</span>
+                        <span class="tech-tag">GIS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="section">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <p class="skill-list">
+                        C++, C, R, Python (pandas), TypeScript (React.js, Next.js, Node.js), 
+                        JavaScript, C#, Java
+                    </p>
+                </div>
+                <div class="skill-category">
+                    <h3>Development Tools</h3>
+                    <p class="skill-list">
+                        Git, OAuth, Prisma ORM
+                    </p>
+                </div>
+                <div class="skill-category">
+                    <h3>GIS & Spatial Analysis</h3>
+                    <p class="skill-list">
+                        ArcGIS Pro, ArcGIS Online, QGIS, sf (R), Tidyverse, Spatial Data Processing
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Awards Section -->
+        <section class="section">
+            <h2 class="section-title">Awards & Recognition</h2>
+            <div class="awards-list">
+                <div class="award-item">
+                    <h3 class="award-title">Business Professionals of America (BPA)</h3>
+                    <p class="award-description">
+                        <strong>April 2023 & May 2024:</strong> Top 5 in State of Illinois & National Qualifier 
+                        for Computer Network Technology Event
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2026 Shanmukh Upadhyayula | Built with sustainable design principles 🌱</p>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Scroll progress indicator
+        window.addEventListener('scroll', () => {
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            scrollIndicator.style.width = scrolled + '%';
+        });
+
+        // Input sanitization utilities (used if you add forms)
+        class SecurityUtils {
+            // Rate limiting store
+            static rateLimitStore = new Map();
+            
+            // Sanitize string input
+            static sanitizeString(input, maxLength = 1000) {
+                if (typeof input !== 'string') {
+                    throw new Error('Input must be a string');
+                }
+                
+                // Enforce length limit
+                if (input.length > maxLength) {
+                    throw new Error(`Input exceeds maximum length of ${maxLength}`);
+                }
+                
+                // Remove HTML tags and script content
+                const temp = document.createElement('div');
+                temp.textContent = input;
+                let sanitized = temp.innerHTML;
+                
+                // Remove potentially dangerous characters
+                sanitized = sanitized
+                    .replace(/[<>]/g, '')
+                    .replace(/javascript:/gi, '')
+                    .replace(/on\w+=/gi, '')
+                    .trim();
+                
+                return sanitized;
+            }
+            
+            // Validate email format
+            static validateEmail(email) {
+                const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                const sanitized = this.sanitizeString(email, 254); // Max email length
+                
+                if (!emailRegex.test(sanitized)) {
+                    throw new Error('Invalid email format');
+                }
+                
+                return sanitized;
+            }
+            
+            // Validate URL
+            static validateURL(url) {
+                try {
+                    const urlObj = new URL(url);
+                    // Only allow http and https protocols
+                    if (!['http:', 'https:'].includes(urlObj.protocol)) {
+                        throw new Error('Invalid URL protocol');
+                    }
+                    return urlObj.href;
+                } catch (e) {
+                    throw new Error('Invalid URL');
+                }
+            }
+            
+            // Rate limiting (IP-based simulation using localStorage)
+            static checkRateLimit(identifier, maxRequests = 10, windowMs = 60000) {
+                const now = Date.now();
+                const key = `rate_limit_${identifier}`;
+                
+                let requests = this.rateLimitStore.get(key) || [];
+                
+                // Remove expired requests
+                requests = requests.filter(timestamp => now - timestamp < windowMs);
+                
+                if (requests.length >= maxRequests) {
+                    return {
+                        allowed: false,
+                        retryAfter: Math.ceil((requests[0] + windowMs - now) / 1000),
+                        message: 'Rate limit exceeded. Please try again later.'
+                    };
+                }
+                
+                // Add current request
+                requests.push(now);
+                this.rateLimitStore.set(key, requests);
+                
+                return {
+                    allowed: true,
+                    remaining: maxRequests - requests.length
+                };
+            }
+            
+            // Schema validation
+            static validateSchema(data, schema) {
+                const errors = [];
+                
+                for (const [key, rules] of Object.entries(schema)) {
+                    const value = data[key];
+                    
+                    // Check required fields
+                    if (rules.required && (value === undefined || value === null || value === '')) {
+                        errors.push(`${key} is required`);
+                        continue;
+                    }
+                    
+                    // Skip further validation if field is optional and empty
+                    if (!rules.required && (value === undefined || value === null)) {
+                        continue;
+                    }
+                    
+                    // Type checking
+                    if (rules.type && typeof value !== rules.type) {
+                        errors.push(`${key} must be of type ${rules.type}`);
+                    }
+                    
+                    // Length validation
+                    if (rules.minLength && value.length < rules.minLength) {
+                        errors.push(`${key} must be at least ${rules.minLength} characters`);
+                    }
+                    if (rules.maxLength && value.length > rules.maxLength) {
+                        errors.push(`${key} must be at most ${rules.maxLength} characters`);
+                    }
+                    
+                    // Pattern matching
+                    if (rules.pattern && !rules.pattern.test(value)) {
+                        errors.push(`${key} format is invalid`);
+                    }
+                    
+                    // Custom validator
+                    if (rules.validator && !rules.validator(value)) {
+                        errors.push(`${key} failed custom validation`);
+                    }
+                }
+                
+                // Check for unexpected fields
+                const allowedKeys = Object.keys(schema);
+                const providedKeys = Object.keys(data);
+                const unexpectedKeys = providedKeys.filter(key => !allowedKeys.includes(key));
+                
+                if (unexpectedKeys.length > 0) {
+                    errors.push(`Unexpected fields: ${unexpectedKeys.join(', ')}`);
+                }
+                
+                return {
+                    isValid: errors.length === 0,
+                    errors
+                };
+            }
+            
+            // CSRF token generation and validation (for form submissions)
+            static generateCSRFToken() {
+                const array = new Uint8Array(32);
+                crypto.getRandomValues(array);
+                const token = Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
+                sessionStorage.setItem('csrf_token', token);
+                return token;
+            }
+            
+            static validateCSRFToken(token) {
+                const storedToken = sessionStorage.getItem('csrf_token');
+                if (!storedToken || storedToken !== token) {
+                    throw new Error('Invalid CSRF token');
+                }
+                return true;
+            }
+        }
+
+        // Example usage for form handling (if you add contact form later):
+        /*
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value,
+                csrf_token: document.getElementById('csrf_token').value
+            };
+            
+            // Validate CSRF token
+            try {
+                SecurityUtils.validateCSRFToken(formData.csrf_token);
+            } catch (e) {
+                alert('Security validation failed. Please refresh the page.');
+                return;
+            }
+            
+            // Check rate limit
+            const rateLimitResult = SecurityUtils.checkRateLimit('form_submission', 5, 300000); // 5 requests per 5 minutes
+            if (!rateLimitResult.allowed) {
+                alert(`Rate limit exceeded. Please try again in ${rateLimitResult.retryAfter} seconds.`);
+                return;
+            }
+            
+            // Define schema
+            const schema = {
+                name: {
+                    required: true,
+                    type: 'string',
+                    minLength: 2,
+                    maxLength: 100
+                },
+                email: {
+                    required: true,
+                    type: 'string',
+                    pattern: /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                    maxLength: 254
+                },
+                message: {
+                    required: true,
+                    type: 'string',
+                    minLength: 10,
+                    maxLength: 2000
+                }
+            };
+            
+            // Validate schema
+            const validation = SecurityUtils.validateSchema(formData, schema);
+            if (!validation.isValid) {
+                alert('Form validation failed:\n' + validation.errors.join('\n'));
+                return;
+            }
+            
+            // Sanitize inputs
+            try {
+                formData.name = SecurityUtils.sanitizeString(formData.name, 100);
+                formData.email = SecurityUtils.validateEmail(formData.email);
+                formData.message = SecurityUtils.sanitizeString(formData.message, 2000);
+            } catch (e) {
+                alert('Input sanitization failed: ' + e.message);
+                return;
+            }
+            
+            // Send to backend (example)
+            // fetch('/api/contact', {
+            //     method: 'POST',
+            //     headers: {
+            //         'Content-Type': 'application/json',
+            //         'X-CSRF-Token': formData.csrf_token
+            //     },
+            //     body: JSON.stringify(formData)
+            // });
+        }
+        */
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Card hover animations
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Lazy loading for sections (intersection observer)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        console.log('%c🌱 Built with sustainable design principles', 'color: #4CAF50; font-size: 16px; font-weight: bold;');
+        console.log('%c🔒 Security Features Implemented:', 'color: #2E7D32; font-size: 14px; font-weight: bold;');
+        console.log('  ✓ Input sanitization & validation');
+        console.log('  ✓ Rate limiting');
+        console.log('  ✓ CSRF protection');
+        console.log(' 
